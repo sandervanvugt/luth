@@ -1,0 +1,194 @@
+    1  ls -l
+    2  head -1 /etc/passwd
+    3  head -1 /etc/shadow
+    4  grep root /etc/passwd
+    5  grep root /etc/shadow
+    6  cd /
+    7  ls -l
+    8  getent passwd
+    9  getent passwd root
+   10  vim /etc/nsswitch
+   11  vim /etc/nsswitch.conf 
+   12  reboot
+   13  history
+   14  man 7 capabilities
+   15  cat /etc/passwd
+   16  useradd thando
+   17  useradd jason
+   18  su - thando
+   19  grep AVC /var/log/audit/audit.log 
+   20  setenforce permissive
+   21  su - thando
+   22  dnf install -y strace
+   23  ls
+   24  strace ls
+   25  dnf install -y git
+   26  git clone https://github.com/sandervanvugt/luth
+   27  cd luth
+   28  ls
+   29  ./countdown 13
+   30  man man
+   31  man 2 intro
+   32  strace ls
+   33  strace -c ls
+   34  ls
+   35  echo *
+   36  strace -c echo *
+   37  cd /proc
+   38  ls
+   39  cd 10109
+   40  ls
+   41  cat syscall 
+   42  cat cmdline 
+   43  cd ../3542
+   44  cat cmdline 
+   45  cd ../2588
+   46  cat cmdline 
+   47  ls
+   48  cat syscall 
+   49  cat status
+   50  ls
+   51  cd
+   52  systemctl status auditd
+   53  less /var/log/audit/audit.log 
+   54  ls -l /var/log/audit/audit.log 
+   55  man auditctl
+   56  auditctl -a always,exit -S all -F exe=/usr/bin/ls -k LISTING
+   57  ls
+   58  grep LISTING /var/log/audit/audit.log 
+   59  grep LISTING /var/log/audit/audit.log | wc -l
+   60  vim /etc/default/grub 
+   61  grub2-mkconfig -o /boot/grub2/grub.cfg
+   62  reboot
+   63  ps faux | grep -B5 zsh
+   64  lsns -p $(pidof zsh)
+   65  getent /etc/passwd
+   66  getent passwd
+   67  history
+   68  nsenter -a -t $(pidof zsh) ps aux
+   69  cd luth/
+   70  ./countdown 1
+   71  less /proc/cpuinfo 
+   72  mount | grep sys
+   73  cd /sys/
+   74  ls
+   75  cd bus
+   76  ls
+   77  cd cpu/
+   78  ls
+   79  cd devices/
+   80  ls
+   81  cd cpu1
+   82  ls
+   83  cat online 
+   84  echo 0 > online
+   85  cat /proc/cpuinfo 
+   86  lscpu
+   87  cd
+   88  cd luth/
+   89  ls
+   90  cat stress1.service 
+   91  cat stress2.service 
+   92  cp stress* /etc/systemd/system/
+   93  systemctl daemon-reload
+   94  systemctl start stress1
+   95  systemctl start stress2
+   96  top
+   97  systemctl show sshd.service
+   98  systemctl cat httpd
+   99  systemctl edit httpd
+  100  systemctl status httpd
+  101  systemctl start httpd
+  102  #systemctl set-property system.slice CPUWeight=200
+  103  man systemd-directives
+  104  man systemd.directives
+  105  systemctl set-property system.slice CPUWeight=200
+  106  mkdir /var/chroot
+  107  dnf --installroot=/var/chroot install -y httpd
+  108  ls /var/chroot
+  109  ls /var/chroot/etc
+  110  cp /etc/{passwd,group,resolv.conf} /var/chroot/etc/
+  111  mount -o bind /dev /var/chroot/dev
+  112  mount -o bind /proc /var/chroot/proc
+  113  mount -o bind /sys /var/chroot/sys
+  114  chroot /var/chroot
+  115  man namespace
+  116  man namespaces
+  117  lsns
+  118  dnf remove --installroot=/var/chroot -y httpd
+  119  dnf --installroot=/var/chroot remove -y httpd
+  120  dnf --installroot=/var/chroot remove -y httpd --skip-broken
+  121  dnf install -y httpd
+  122  man systemd.directives
+  123  man systemd.exec
+  124  cd luth/
+  125  ./countdown 14
+  126  history
+  127  ps aux
+  128  dnf install -y zsh
+  129  unshare --fork --pid --mount-proc zsh
+  130  systemctl status httpd
+  131  journalctl -u httpd
+  132  ./countdown 14
+  133  cd /proc
+  134  ls
+  135  cd sys
+  136  ls
+  137  sysctl -a
+  138  cd vm
+  139  cat nr_hugepages
+  140  top
+  141  echo 1 > /sys/bus/cpu/devices/cpu1/online
+  142  cd
+  143  sysctl -a | wc -l
+  144  cd /proc/sys
+  145  ls
+  146  cd vm
+  147  ls
+  148  cd
+  149  top
+  150  cd /proc/sys/vm
+  151  ls
+  152  cat overcommit_memory 
+  153  man proc
+  154  dnf search kernel-doc
+  155  dnf install kernel-doc
+  156  rpm -ql kernel-docs
+  157  rpm -ql kernel-doc
+  158  cd /usr/share/doc/kernel-doc-6.12.0-295/
+  159  ls
+  160  cd Documentation/
+  161  ls
+  162  grep -Rl overcommit_memory
+  163  cd admin-guide/sysctl/
+  164  less vm.rst 
+  165  cd /proc/sys/vm/
+  166  ls
+  167  cat overcommit_memory 
+  168  vim /etc/sysctl.conf 
+  169  poweroff
+  170  top
+  171  cd /proc/sys/vm
+  172  ls
+  173  vim overcommit_ratio 
+  174  vim /etc/sysctl.conf 
+  175  reboot
+  176  top
+  177  cd /proc
+  178  less meminfo 
+  179  less cpuinfo 
+  180  less meminfo 
+  181  free -m
+  182  cd vm
+  183  cd sysvm
+  184  cd sys/vm
+  185  ls
+  186  free -m
+  187  echo 2 > drop_caches 
+  188  free -m
+  189  echo 1 > drop_caches 
+  190  free -m
+  191  history
+  192  cd
+  193  exit
+  194  history > /tmp/dec26.txt
